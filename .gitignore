@@ -4,7 +4,7 @@ __pycache__/
 *.pyc
 *.pyo
 .env
-generated_images/*.png
+generated_images/
 wandb/
 .DS_Store
 *.egg-info/
