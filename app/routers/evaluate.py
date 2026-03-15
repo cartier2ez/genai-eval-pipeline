@@ -118,6 +118,20 @@ async def evaluate_batch(
 
     await session.commit()
 
+    # Log summary dashboard to W&B
+    summary_records = []
+    for i, gen in enumerate(generations):
+        if i < len(scores):
+            summary_records.append({
+                "image_path": gen.image_path,
+                "prompt": gen.prompt.text,
+                "category": gen.prompt.category,
+                "difficulty": gen.prompt.difficulty,
+                "clip_score": scores[i],
+                "seed": gen.seed,
+            })
+    wandb_logger.log_score_summary(summary_records)
+
     return BatchScoreResponse(
         total=total,
         scored=len(scores),

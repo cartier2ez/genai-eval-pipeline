@@ -145,6 +145,64 @@ class WandbLogger:
 
         wandb.log({"comparison_table": table})
 
+    def log_score_summary(self, records: list[dict]) -> None:
+        """Log CLIP score summary: distribution, per-category averages, best/worst.
+
+        Args:
+            records: List of dicts with image_path, prompt, category,
+                     difficulty, clip_score, seed.
+        """
+        if not self.enabled or not records:
+            return
+
+        scores = [r["clip_score"] for r in records]
+
+        # Score distribution histogram
+        wandb.log({"clip_score_distribution": wandb.Histogram(scores)})
+
+        # Per-category averages as a bar chart
+        from collections import defaultdict
+        by_category = defaultdict(list)
+        for r in records:
+            by_category[r.get("category", "unknown")].append(r["clip_score"])
+
+        cat_table = wandb.Table(
+            columns=["category", "avg_clip_score"],
+            data=[[cat, sum(s) / len(s)] for cat, s in sorted(by_category.items())],
+        )
+        wandb.log({
+            "avg_score_by_category": wandb.plot.bar(
+                cat_table, "category", "avg_clip_score",
+                title="Average CLIP Score by Category",
+            )
+        })
+
+        # Full scored images table
+        columns = ["image", "prompt", "category", "difficulty", "clip_score", "seed"]
+        table = wandb.Table(columns=columns)
+        for r in sorted(records, key=lambda x: x["clip_score"]):
+            img_path = r.get("image_path", "")
+            img = wandb.Image(img_path) if Path(img_path).exists() else None
+            table.add_data(
+                img,
+                r.get("prompt", ""),
+                r.get("category", ""),
+                r.get("difficulty", ""),
+                r["clip_score"],
+                r.get("seed"),
+            )
+        wandb.log({"scored_images": table})
+
+        # Best and worst
+        best = max(records, key=lambda x: x["clip_score"])
+        worst = min(records, key=lambda x: x["clip_score"])
+        wandb.log({
+            "best_clip_score": best["clip_score"],
+            "best_prompt": best.get("prompt", ""),
+            "worst_clip_score": worst["clip_score"],
+            "worst_prompt": worst.get("prompt", ""),
+        })
+
     def finish(self) -> None:
         """Finish the W&B run."""
         if self.enabled:
