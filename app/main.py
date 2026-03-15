@@ -12,6 +12,7 @@ from app.database import create_tables, get_session
 from app.models import Prompt
 from app.routers import generate
 from app.schemas import HealthResponse, PromptResponse
+from app.services.wandb_logger import wandb_logger
 
 logging.basicConfig(level=logging.INFO, format="%(asctime)s - %(name)s - %(levelname)s - %(message)s")
 logger = logging.getLogger(__name__)
@@ -23,7 +24,9 @@ async def lifespan(app: FastAPI):
     logger.info("Creating database tables...")
     await create_tables()
     logger.info("Database tables created.")
+    wandb_logger.init()
     yield
+    wandb_logger.finish()
     logger.info("Shutting down.")
 
 

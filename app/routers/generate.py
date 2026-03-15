@@ -12,6 +12,7 @@ from app.database import get_session
 from app.models import Generation, Prompt
 from app.schemas import BatchGenerateResponse, GenerateRequest, GenerationResponse
 from app.services.generator import ImageGenerator
+from app.services.wandb_logger import wandb_logger
 
 logger = logging.getLogger(__name__)
 router = APIRouter()
@@ -49,6 +50,14 @@ async def generate_image(
     session.add(generation)
     await session.commit()
     await session.refresh(generation)
+
+    wandb_logger.log_generation(
+        prompt_text=prompt.text,
+        image_path=gen_data["image_path"],
+        model_name=gen_data["model_name"],
+        seed=gen_data["seed"],
+        inference_ms=gen_data["inference_ms"],
+    )
 
     return GenerationResponse.model_validate(generation)
 
@@ -91,6 +100,14 @@ async def generate_batch(
             session.add(generation)
             await session.commit()
             generated += 1
+
+            wandb_logger.log_generation(
+                prompt_text=prompt.text,
+                image_path=gen_data["image_path"],
+                model_name=gen_data["model_name"],
+                seed=gen_data["seed"],
+                inference_ms=gen_data["inference_ms"],
+            )
 
         except Exception as e:
             logger.error("Failed to generate for prompt %s: %s", prompt.id, e)
