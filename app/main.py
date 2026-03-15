@@ -10,7 +10,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.database import create_tables, get_session
 from app.models import Prompt
-from app.routers import evaluate, generate, rate
+from app.routers import analytics, evaluate, generate, rate
 from app.schemas import HealthResponse, PromptResponse
 from app.services.wandb_logger import wandb_logger
 
@@ -41,6 +41,7 @@ app = FastAPI(
 app.include_router(generate.router)
 app.include_router(evaluate.router)
 app.include_router(rate.router)
+app.include_router(analytics.router)
 
 # Mount generated images as static files (must be after routers)
 app.mount("/images", StaticFiles(directory="generated_images"), name="images")
