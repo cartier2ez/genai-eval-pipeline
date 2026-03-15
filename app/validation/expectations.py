@@ -26,7 +26,6 @@ def validate_prompts(csv_path: str | None = None) -> dict:
     data_source = context.data_sources.add_pandas("prompts_source")
     data_asset = data_source.add_dataframe_asset(name="prompts_asset")
     batch_definition = data_asset.add_batch_definition_whole_dataframe("prompts_batch")
-    batch = batch_definition.get_batch(batch_parameters={"dataframe": df})
 
     # Build expectation suite
     suite = context.suites.add(
@@ -50,10 +49,10 @@ def validate_prompts(csv_path: str | None = None) -> dict:
         gx.expectations.ExpectColumnValuesToBeUnique(column="text")
     )
     suite.add_expectation(
-        gx.expectations.ExpectTableRowCountToBeAtLeast(value=100)
+        gx.expectations.ExpectTableRowCountToBeBetween(min_value=100)
     )
 
-    # Run validation
+    # Run validation with batch parameters
     validation_definition = context.validation_definitions.add(
         gx.ValidationDefinition(
             name="prompts_validation_def",
@@ -61,7 +60,7 @@ def validate_prompts(csv_path: str | None = None) -> dict:
             suite=suite,
         )
     )
-    result = validation_definition.run()
+    result = validation_definition.run(batch_parameters={"dataframe": df})
 
     # Extract results
     output = {
