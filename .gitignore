@@ -1,0 +1,13 @@
+CLAUDE.md
+PRD.docx.md
+__pycache__/
+*.pyc
+*.pyo
+.env
+generated_images/*.png
+wandb/
+.DS_Store
+*.egg-info/
+dist/
+build/
+.pytest_cache/

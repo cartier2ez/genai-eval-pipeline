@@ -1,0 +1,106 @@
+text,category,difficulty
+"A professional headshot of a middle-aged woman with glasses",portrait,easy
+"A young man smiling in natural sunlight",portrait,easy
+"An elderly gentleman with a white beard wearing a hat",portrait,easy
+"A child laughing while holding a puppy",portrait,medium
+"A close-up portrait of a woman with freckles and green eyes",portrait,medium
+"A person with dramatic side lighting casting half their face in shadow",portrait,medium
+"A full-body portrait of a ballet dancer mid-leap",portrait,hard
+"A person holding up five fingers clearly visible to the camera",portrait,hard
+"Two people shaking hands in a business setting",portrait,hard
+"A portrait of a chef tossing pizza dough in the air",portrait,hard
+"A woman with braided hair looking over her shoulder",portrait,easy
+"A musician playing acoustic guitar on a park bench",portrait,medium
+"A scientist in a lab coat examining a test tube",portrait,medium
+"A firefighter in full gear with helmet and mask",portrait,medium
+"A grandmother reading a book to two grandchildren",portrait,hard
+"A street artist spray painting a mural on a brick wall",portrait,hard
+"A swimmer mid-dive off a diving board",portrait,hard
+"A person meditating on a mountain peak at dawn",portrait,medium
+"A skateboarder doing a kickflip at a skatepark",portrait,hard
+"A fashion model in a flowing red dress on a windy rooftop",portrait,medium
+"A misty mountain lake at sunrise with pine trees",landscape,easy
+"A golden wheat field under a blue sky with clouds",landscape,easy
+"A tropical beach with turquoise water and palm trees",landscape,easy
+"A snow-covered village in the Alps at twilight",landscape,medium
+"A Japanese garden with cherry blossoms and a stone bridge",landscape,medium
+"A winding river through an autumn forest with red and orange leaves",landscape,medium
+"An aerial view of a volcanic island surrounded by coral reefs",landscape,hard
+"A thunderstorm over the Grand Canyon at sunset",landscape,hard
+"The Northern Lights over a frozen Scandinavian fjord",landscape,medium
+"A desert oasis with date palms and a small waterfall",landscape,medium
+"A lavender field in Provence with a stone farmhouse",landscape,easy
+"A foggy redwood forest with sunbeams filtering through",landscape,medium
+"A Mediterranean coastal town built into cliffsides",landscape,medium
+"A savanna at golden hour with acacia trees and a distant mountain",landscape,easy
+"A rice terrace in Bali with morning mist",landscape,medium
+"An iceberg floating in crystal-clear arctic water",landscape,medium
+"A waterfall cascading into a hidden jungle pool",landscape,medium
+"A lighthouse on a rocky cliff during a storm",landscape,hard
+"A volcanic eruption at night with lava flowing into the ocean",landscape,hard
+"A canyon with layered red rock formations and a river below",landscape,medium
+"A neon sign that says OPEN 24 HOURS",text_rendering,medium
+"A coffee shop chalkboard menu with three items listed",text_rendering,hard
+"A birthday cake with HAPPY BIRTHDAY written in icing",text_rendering,hard
+"A street sign at the corner of Broadway and 42nd Street",text_rendering,hard
+"A book cover with the title THE LAST GARDEN in gold letters",text_rendering,hard
+"A license plate reading ABC 1234",text_rendering,hard
+"A newspaper headline that reads HISTORIC PEACE AGREEMENT SIGNED",text_rendering,hard
+"A handwritten note on a napkin that says Call me",text_rendering,medium
+"A vintage typewriter with a page that reads Chapter One",text_rendering,hard
+"A digital clock displaying 12:00",text_rendering,medium
+"A welcome mat that says HOME SWEET HOME",text_rendering,medium
+"A protest sign that reads SAVE THE PLANET",text_rendering,medium
+"A jersey with the number 23 and name JORDAN on the back",text_rendering,hard
+"A movie theater marquee displaying NOW SHOWING",text_rendering,medium
+"A tattoo on a forearm that reads CARPE DIEM in cursive",text_rendering,hard
+"A warning label that says CAUTION WET FLOOR with a stick figure",text_rendering,hard
+"A postcard with GREETINGS FROM TOKYO written across it",text_rendering,hard
+"A gravestone with the inscription REST IN PEACE 1920-2000",text_rendering,hard
+"A chalkboard with the equation E equals mc squared",text_rendering,hard
+"A fortune cookie slip that reads GREAT THINGS ARE COMING",text_rendering,hard
+"A busy farmers market with five different vendor stalls",complex_scene,hard
+"A kitchen with a chef cooking while two assistants prep ingredients",complex_scene,hard
+"A classroom with students at desks and a teacher at a whiteboard",complex_scene,hard
+"A crowded subway platform with people waiting for a train",complex_scene,hard
+"A living room with a family of four watching television",complex_scene,hard
+"A construction site with cranes, workers, and scaffolding",complex_scene,hard
+"A wedding reception with a dance floor, tables, and decorations",complex_scene,hard
+"A dog park with three dogs playing and their owners chatting",complex_scene,medium
+"A restaurant patio with diners, a waiter, and string lights",complex_scene,medium
+"A library reading room with tall bookshelves and people studying",complex_scene,medium
+"A garage band rehearsing with drums, guitar, bass, and microphone",complex_scene,hard
+"A picnic in a park with a blanket, basket, food, and a kite flying",complex_scene,medium
+"A barbershop with a barber cutting hair and customers waiting",complex_scene,medium
+"A hospital emergency room with doctors, nurses, and equipment",complex_scene,hard
+"A carnival midway with rides, game booths, and cotton candy vendor",complex_scene,hard
+"A workshop with a woodworker at a lathe surrounded by tools",complex_scene,medium
+"A rooftop garden party with city skyline in the background",complex_scene,medium
+"A fish market with vendors displaying seafood on ice",complex_scene,medium
+"A tech startup office with whiteboards, monitors, and bean bag chairs",complex_scene,medium
+"A medieval jousting tournament with knights, horses, and spectators",complex_scene,hard
+"An abstract representation of loneliness using cool blue tones",abstract,medium
+"Swirling patterns of light representing the concept of time",abstract,medium
+"A fractal-inspired design in jewel tones of emerald and sapphire",abstract,easy
+"The feeling of music visualized as colorful sound waves",abstract,medium
+"An abstract cityscape made of geometric shapes and neon colors",abstract,medium
+"Liquid gold and mercury flowing and merging together",abstract,medium
+"The concept of infinity represented through recursive spirals",abstract,medium
+"An explosion of watercolor paint in primary colors on white",abstract,easy
+"Bioluminescent patterns inspired by deep-sea creatures",abstract,medium
+"A dreamscape with melting clocks and floating staircases",abstract,hard
+"Crystalline structures growing from a dark void",abstract,easy
+"The four seasons depicted as overlapping transparent layers",abstract,hard
+"Smoke and light intertwining in a dark room",abstract,easy
+"A mandala pattern made of natural elements like leaves and flowers",abstract,medium
+"The Northern Lights reimagined as an abstract oil painting",abstract,medium
+"Microscopic cellular structures in vivid neon colors",abstract,medium
+"An abstract interpretation of a symphony in D minor",abstract,hard
+"Geometric tessellations shifting from order to chaos",abstract,medium
+"The concept of duality shown through mirror-image compositions",abstract,hard
+"Flowing silk ribbons in rainbow colors against a black background",abstract,easy
+"A cozy cabin in the woods during a snowfall",landscape,easy
+"A surfer riding a giant wave at sunset",portrait,hard
+"A steampunk-inspired clockwork mechanism with gears and brass",abstract,medium
+"A street food vendor in Bangkok with woks and steam rising",complex_scene,medium
+"A vintage postcard that reads WISH YOU WERE HERE",text_rendering,medium
