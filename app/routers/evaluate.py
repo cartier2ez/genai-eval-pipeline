@@ -20,41 +20,6 @@ router = APIRouter()
 clip_scorer = CLIPScorer()
 
 
-@router.post("/evaluate/{generation_id}", response_model=ScoreResponse)
-async def evaluate_generation(
-    generation_id: uuid.UUID,
-    session: AsyncSession = Depends(get_session),
-) -> ScoreResponse:
-    """Run CLIP scoring on a single generation."""
-    result = await session.execute(
-        select(Generation)
-        .options(selectinload(Generation.prompt))
-        .where(Generation.id == generation_id)
-    )
-    generation = result.scalar_one_or_none()
-    if not generation:
-        raise HTTPException(status_code=404, detail="Generation not found")
-
-    score_value = clip_scorer.score(generation.image_path, generation.prompt.text)
-
-    score = AutomatedScore(
-        generation_id=generation.id,
-        metric_name="clip_score",
-        score=score_value,
-    )
-    session.add(score)
-    await session.commit()
-    await session.refresh(score)
-
-    wandb_logger.log_score(
-        prompt_text=generation.prompt.text,
-        image_path=generation.image_path,
-        clip_score=score_value,
-    )
-
-    return ScoreResponse.model_validate(score)
-
-
 @router.post("/evaluate/batch", response_model=BatchScoreResponse)
 async def evaluate_batch(
     session: AsyncSession = Depends(get_session),
@@ -139,3 +104,38 @@ async def evaluate_batch(
         min_score=min(scores) if scores else 0.0,
         max_score=max(scores) if scores else 0.0,
     )
+
+
+@router.post("/evaluate/{generation_id}", response_model=ScoreResponse)
+async def evaluate_generation(
+    generation_id: uuid.UUID,
+    session: AsyncSession = Depends(get_session),
+) -> ScoreResponse:
+    """Run CLIP scoring on a single generation."""
+    result = await session.execute(
+        select(Generation)
+        .options(selectinload(Generation.prompt))
+        .where(Generation.id == generation_id)
+    )
+    generation = result.scalar_one_or_none()
+    if not generation:
+        raise HTTPException(status_code=404, detail="Generation not found")
+
+    score_value = clip_scorer.score(generation.image_path, generation.prompt.text)
+
+    score = AutomatedScore(
+        generation_id=generation.id,
+        metric_name="clip_score",
+        score=score_value,
+    )
+    session.add(score)
+    await session.commit()
+    await session.refresh(score)
+
+    wandb_logger.log_score(
+        prompt_text=generation.prompt.text,
+        image_path=generation.image_path,
+        clip_score=score_value,
+    )
+
+    return ScoreResponse.model_validate(score)
