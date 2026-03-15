@@ -35,8 +35,7 @@ async def generate_image(
         raise HTTPException(status_code=404, detail="Prompt not found")
 
     # Generate the image
-    gen_result = generator.generate(prompt.text)
-    gen_data = await gen_result
+    gen_data = await generator.generate(prompt.text)
 
     # Save to database
     generation = Generation(
