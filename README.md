@@ -48,6 +48,10 @@ POST      POST       GET/POST     GET
 | Great Expectations | Data validation |
 | Docker & docker-compose | Containerization |
 
+## W&B Report
+
+[View the full Weights & Biases report](https://api.wandb.ai/links/cartier2ez-university-of-san-francisco/z3lfgdbf)
+
 ## Key Findings
 
 - **Average CLIP score**: 0.356 (range: 0.305–0.399)
